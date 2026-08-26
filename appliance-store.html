@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppliancePro - Home Appliance Store & Repair Center</title>
+  <link rel="icon" type="image/png" href="images/smarthome_logo.png">
+  <meta name="description" content="Expert home appliance sales, installation, and certified repair services for all major brands.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <script>
+    tailwind.config = { 
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2563EB',
+            'secondary': '#F97316',
+            'bg-color': '#F8FAFC',
+            'cards': '#FFFFFF',
+            'text-color': '#0F172A',
+            'border-color': '#E2E8F0',
+            'success': '#22C55E',
+            'danger': '#EF4444',
+            'warning': '#FACC15',
+            'accent': '#2563EB', /* Mapped to Primary */
+            'brand-dark': '#0F172A', /* Mapped to Text */
+            'brand-light': '#F8FAFC', /* Mapped to Background */
+            'brand-muted': '#64748B'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    [dir="rtl"] { direction: rtl; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeInUp 0.8s ease-out; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="font-sans antialiased transition-colors duration-300 bg-brand-light dark:bg-brand-dark flex flex-col min-h-screen">
+
+  <nav class="bg-brand-light dark:bg-brand-dark fixed w-full top-0 z-50 border-b border-gray-200 dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-[90px]">
+
+        <div class="flex-shrink-0">
+          <a href="index.html" class="flex items-center gap-3">
+            <div class="flex flex-col">
+              <span class="text-2xl font-semibold tracking-tight text-brand-dark dark:text-brand-light uppercase">Appliance<span class="text-accent">Pro.</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="hidden xl:flex items-center justify-center flex-1 mx-8">
+          <div class="flex items-center gap-8">
+            <a href="index.html" class="whitespace-nowrap relative group text-xs uppercase tracking-[0.15em] font-medium text-gray-900 dark:text-gray-100 hover:text-accent transition-colors py-2">
+              Home
+              <span class="absolute bottom-0 start-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            
+            <a href="#categories" class="whitespace-nowrap relative group text-xs uppercase tracking-[0.15em] font-medium text-gray-900 dark:text-gray-100 hover:text-accent transition-colors py-2">
+              Categories
+              <span class="absolute bottom-0 start-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            
+            <a href="#brands" class="whitespace-nowrap relative group text-xs uppercase tracking-[0.15em] font-medium text-gray-900 dark:text-gray-100 hover:text-accent transition-colors py-2">
+              Brands
+              <span class="absolute bottom-0 start-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            
+            <a href="#warranty" class="whitespace-nowrap relative group text-xs uppercase tracking-[0.15em] font-medium text-gray-900 dark:text-gray-100 hover:text-accent transition-colors py-2">
+              Warranty
+              <span class="absolute bottom-0 start-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            
+            <a href="#book-repair" class="whitespace-nowrap relative group text-xs uppercase tracking-[0.15em] font-medium text-gray-900 dark:text-gray-100 hover:text-accent transition-colors py-2">
+              Book Repair
+              <span class="absolute bottom-0 start-0 w-0 h-[2px] bg-accent transition-all duration-300 group-hover:w-full"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-4">
+          <button type="button" onclick="window.location.href='login.html'" class="bg-accent border-2 border-accent text-white hover:bg-transparent hover:text-accent px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 flex items-center gap-2">
+            <span>Login</span>
+            <i class="fas fa-arrow-right text-[10px] rtl:rotate-180"></i>
+          </button>
+          
+          <a href="register.html" class="bg-transparent border-2 border-gray-300 dark:border-gray-700 text-brand-dark dark:text-brand-light hover:border-accent dark:hover:border-accent hover:text-accent dark:hover:text-accent px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium transition-all duration-300 flex items-center gap-2">
+            <span>Register</span>
+            <i class="fas fa-arrow-right text-[10px] rtl:rotate-180"></i>
+          </a>
+
+          <div class="h-8 w-px bg-gray-200 dark:bg-gray-800 mx-2"></div>
+
+          <button id="theme-toggle" class="relative w-[72px] h-[34px] flex items-center bg-gray-200 dark:bg-[#1E293B] rounded-full p-1 transition-colors duration-300 focus:outline-none border border-gray-300 dark:border-gray-700 overflow-hidden" title="Toggle Theme">
+            <span class="text-[9px] font-medium text-gray-500 absolute end-2.5 dark:opacity-0 transition-opacity duration-300 tracking-wider">LIGHT</span>
+            <span class="text-[9px] font-medium text-accent absolute start-2.5 opacity-0 dark:opacity-100 transition-opacity duration-300 tracking-wider">DARK</span>
+            
+            <div class="w-[24px] h-[24px] bg-white dark:bg-brand-dark border border-gray-200 dark:border-gray-600 rounded-full shadow-sm transform transition-transform duration-300 flex items-center justify-center rtl:dark:-translate-x-[38px] ltr:dark:translate-x-[38px] dark:translate-x-[38px] z-10">
+              <i class="fas fa-sun text-[11px] text-accent dark:hidden block"></i>
+              <i class="fas fa-moon text-[11px] text-accent hidden dark:block"></i>
+            </div>
+          </button>
+        </div>
+
+        <div class="xl:hidden flex items-center">
+          <button id="mobile-menu-button" class="text-gray-900 dark:text-brand-light hover:text-accent focus:outline-none transition duration-300">
+            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path id="menu-icon" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              <path id="close-icon" class="hidden" stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-brand-light dark:bg-[#1E293B] border-b border-gray-200 dark:border-gray-800 shadow-2xl">
+      <div class="px-6 pt-4 pb-8 flex flex-col gap-0 max-h-[calc(100vh-90px)] overflow-y-auto">
+        <a href="index.html" class="block py-4 border-b border-gray-100 dark:border-white/5 text-gray-900 dark:text-brand-light hover:text-accent transition duration-300 text-xs uppercase tracking-widest font-medium">Home</a>
+        <a href="#categories" class="block py-4 border-b border-gray-100 dark:border-white/5 text-gray-900 dark:text-brand-light hover:text-accent transition duration-300 text-xs uppercase tracking-widest font-medium">Categories</a>
+        <a href="#brands" class="block py-4 border-b border-gray-100 dark:border-white/5 text-gray-900 dark:text-brand-light hover:text-accent transition duration-300 text-xs uppercase tracking-widest font-medium">Brands</a>
+        <a href="#warranty" class="block py-4 border-b border-gray-100 dark:border-white/5 text-gray-900 dark:text-brand-light hover:text-accent transition duration-300 text-xs uppercase tracking-widest font-medium">Warranty</a>
+        <a href="#book-repair" class="block py-4 border-b border-gray-100 dark:border-white/5 text-gray-900 dark:text-brand-light hover:text-accent transition duration-300 text-xs uppercase tracking-widest font-medium">Book Repair</a>
+
+        <div class="pt-8 flex flex-col gap-4">
+          <button type="button" onclick="window.location.href='login.html'" class="flex items-center justify-center w-full bg-accent border-2 border-accent text-white hover:bg-transparent hover:text-accent px-4 py-3.5 rounded-full font-semibold uppercase tracking-widest text-center transition duration-300 text-xs gap-2">
+            <span>Login</span>
+            <i class="fas fa-arrow-right text-[10px] rtl:rotate-180"></i>
+          </button>
+          
+          <a href="register.html" class="flex items-center justify-center w-full bg-transparent border-2 border-gray-300 dark:border-gray-700 text-brand-dark dark:text-brand-light hover:border-accent dark:hover:border-accent hover:text-accent dark:hover:text-accent px-4 py-3.5 rounded-full font-medium uppercase tracking-widest text-center transition duration-300 text-xs gap-2">
+            <span>Register</span>
+            <i class="fas fa-arrow-right text-[10px] rtl:rotate-180"></i>
+          </a>
+          
+          <div class="flex justify-between items-center pt-6 pb-2 border-t border-gray-100 dark:border-white/5 mt-4">
+            <button id="mobile-theme-toggle" class="bg-gray-100 dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-700 rounded-full px-4 py-2 transition-colors flex items-center text-xs font-medium uppercase tracking-widest">
+              <span class="dark:hidden flex items-center text-accent"><i class="fas fa-sun me-2"></i> Light Active</span>
+              <span class="hidden dark:flex items-center text-accent"><i class="fas fa-moon me-2"></i> Dark Active</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow flex flex-col pt-[90px]">
+    <!-- Hero Section -->
+    <section id="home" class="relative flex-grow flex items-center justify-center overflow-hidden py-16 lg:py-24 bg-gradient-to-br from-brand-light via-white to-brand-muted/10 dark:from-brand-dark dark:via-[#111827] dark:to-brand-dark">
+      <div class="absolute top-20 start-10 w-72 h-72 bg-accent/10 rounded-full blur-3xl animate-pulse"></div>
+      <div class="absolute bottom-20 end-10 w-96 h-96 bg-brand-muted/20 dark:bg-accent/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+          <div class="text-brand-dark dark:text-brand-light flex flex-col gap-8 animate-fade-in">
+            <div class="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-white/10  bg-white/50 dark:bg-black/30 backdrop-blur-sm self-start">
+              <span class="w-1.5 h-1.5 bg-accent me-3"></span>
+              <span class="text-[10px] uppercase tracking-[0.2em] font-medium text-gray-500 dark:text-gray-400">Premium Appliances & Service</span>
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-semibold leading-tight tracking-tight">
+              UPGRADE YOUR <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-[#0369A1]">HOME TODAY.</span>
+            </h1>
+
+            <p class="text-lg text-brand-muted dark:text-gray-400 leading-relaxed font-medium max-w-lg">
+              Your trusted partner for modern home appliances. We offer top brands, expert guidance, and reliable repair services to keep your home running smoothly.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-4">
+              <a href="#categories" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-brand-dark dark:bg-brand-light text-brand-light dark:text-brand-dark hover:bg-accent dark:hover:bg-accent dark:hover:text-white font-medium uppercase tracking-widest text-xs transition-all duration-300 gap-2">
+                <span>Shop Appliances</span>
+                <i class="fas fa-arrow-right rtl:rotate-180"></i>
+              </a>
+              <a href="#book-repair" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-transparent border border-gray-300 dark:border-gray-700 text-gray-900 dark:text-brand-light hover:border-accent hover:text-accent font-medium uppercase tracking-widest text-xs transition-all duration-300">
+                <span>Book a Repair</span>
+              </a>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-8 pt-10 border-t border-gray-200 dark:border-gray-800 mt-10">
+              <div>
+                <div class="text-3xl font-semibold text-gray-900 dark:text-brand-light mb-1">500<span class="text-accent">+</span></div>
+                <div class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Products</div>
+              </div>
+              <div>
+                <div class="text-3xl font-semibold text-gray-900 dark:text-brand-light mb-1">10<span class="text-accent">+</span></div>
+                <div class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Top Brands</div>
+              </div>
+              <div>
+                <div class="text-3xl font-semibold text-gray-900 dark:text-brand-light mb-1">24<span class="text-accent">/7</span></div>
+                <div class="text-[10px] uppercase tracking-widest text-brand-muted font-medium">Support</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative animate-fade-in lg:ps-10">
+             <div class="relative overflow-hidden shadow-2xl h-[550px] lg:h-[650px] w-full group rounded-lg">
+               <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Modern Home Appliances" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+               <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+               <div class="absolute bottom-0 start-0 w-full h-1 bg-gradient-to-r from-accent to-transparent"></div>
+             </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 bg-white dark:bg-[#1E293B]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-semibold text-brand-dark dark:text-brand-light mb-4">Appliance Categories</h2>
+          <p class="text-brand-muted dark:text-gray-400 max-w-2xl mx-auto">Explore our wide range of premium appliances designed to make your life easier and more comfortable.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Refrigerator -->
+          <div class="group relative overflow-hidden rounded-xl shadow-lg bg-brand-light dark:bg-brand-dark transition-transform duration-300 hover:-translate-y-2">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Refrigerators" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brand-dark dark:text-brand-light mb-2">Refrigerators</h3>
+              <p class="text-sm text-brand-muted dark:text-gray-400 mb-4">Discover smart and energy-efficient refrigerators to keep your food fresh longer.</p>
+              <a href="#" class="text-accent font-medium text-sm hover:underline flex items-center gap-2">View Collection <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+          </div>
+          
+          <!-- Washing Machines -->
+          <div class="group relative overflow-hidden rounded-xl shadow-lg bg-brand-light dark:bg-brand-dark transition-transform duration-300 hover:-translate-y-2">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Washing Machines" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brand-dark dark:text-brand-light mb-2">Washing Machines</h3>
+              <p class="text-sm text-brand-muted dark:text-gray-400 mb-4">Front load, top load, and washer-dryer combos for perfect laundry every time.</p>
+              <a href="#" class="text-accent font-medium text-sm hover:underline flex items-center gap-2">View Collection <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+          </div>
+
+          <!-- Air Conditioners -->
+          <div class="group relative overflow-hidden rounded-xl shadow-lg bg-brand-light dark:bg-brand-dark transition-transform duration-300 hover:-translate-y-2">
+            <div class="h-64 overflow-hidden bg-gray-200 flex items-center justify-center">
+               <img src="https://images.unsplash.com/photo-1621314643015-81be92d529da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Air Conditioners" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold text-brand-dark dark:text-brand-light mb-2">Air Conditioners</h3>
+              <p class="text-sm text-brand-muted dark:text-gray-400 mb-4">Beat the heat with our energy-efficient split and window AC units.</p>
+              <a href="#" class="text-accent font-medium text-sm hover:underline flex items-center gap-2">View Collection <i class="fas fa-arrow-right text-[10px]"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Comparisons -->
+    <section id="brands" class="py-20 bg-brand-light dark:bg-brand-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-semibold text-brand-dark dark:text-brand-light mb-4">Compare Top Brands</h2>
+          <p class="text-brand-muted dark:text-gray-400 max-w-2xl mx-auto">We carry the world's most trusted brands. Compare features to find the perfect fit for your home.</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl shadow-sm border border-gray-200 dark:border-gray-800">
+          <table class="w-full text-left border-collapse bg-white dark:bg-[#1E293B]">
+            <thead>
+              <tr class="bg-gray-50 dark:bg-black/20">
+                <th class="p-5 border-b border-gray-200 dark:border-gray-700 text-brand-dark dark:text-brand-light font-semibold">Features</th>
+                <th class="p-5 border-b border-gray-200 dark:border-gray-700 text-center"><span class="text-xl font-bold text-blue-600">Samsung</span></th>
+                <th class="p-5 border-b border-gray-200 dark:border-gray-700 text-center"><span class="text-xl font-bold text-red-600">LG</span></th>
+                <th class="p-5 border-b border-gray-200 dark:border-gray-700 text-center"><span class="text-xl font-bold text-yellow-500">Whirlpool</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                <td class="p-5 text-brand-dark dark:text-brand-light font-medium">Smart Home Integration</td>
+                <td class="p-5 text-center text-accent"><i class="fas fa-check-circle"></i> SmartThings</td>
+                <td class="p-5 text-center text-accent"><i class="fas fa-check-circle"></i> ThinQ</td>
+                <td class="p-5 text-center text-brand-muted"><i class="fas fa-check-circle"></i> App Support</td>
+              </tr>
+              <tr class="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                <td class="p-5 text-brand-dark dark:text-brand-light font-medium">Energy Efficiency</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">High (Digital Inverter)</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">High (Smart Inverter)</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">Moderate (IntelliSense)</td>
+              </tr>
+              <tr class="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                <td class="p-5 text-brand-dark dark:text-brand-light font-medium">Design & Aesthetics</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">Bespoke Options</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">Modern & Sleek</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">Classic & Durable</td>
+              </tr>
+              <tr class="hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+                <td class="p-5 text-brand-dark dark:text-brand-light font-medium">Average Price Point</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">$$$</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">$$$</td>
+                <td class="p-5 text-center text-brand-muted dark:text-gray-400">$$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warranty Info Section -->
+    <section id="warranty" class="py-20 bg-accent text-white relative overflow-hidden">
+      <!-- Background pattern -->
+      <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml,%3Csvg width=\'20\' height=\'20\' viewBox=\'0 0 20 20\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Ccircle cx=\'3\' cy=\'3\' r=\'3\'/%3E%3Ccircle cx=\'13\' cy=\'13\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')]"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-semibold mb-6">Comprehensive Protection Plans</h2>
+            <p class="text-white/90 mb-8 text-lg">We stand by the quality of our products and services. Whether you buy new or get a repair, we've got you covered.</p>
+            
+            <ul class="flex flex-col gap-6">
+              <li class="flex items-start bg-white/10 p-4 rounded-lg border border-white/20 backdrop-blur-sm">
+                <i class="fas fa-shield-alt text-2xl me-4 mt-1 text-white"></i>
+                <div>
+                  <h4 class="font-semibold text-lg text-white">Manufacturer Warranty</h4>
+                  <p class="text-white/80 text-sm mt-1">1 to 10 years comprehensive warranty on all new appliance purchases directly from the brand.</p>
+                </div>
+              </li>
+              <li class="flex items-start bg-white/10 p-4 rounded-lg border border-white/20 backdrop-blur-sm">
+                <i class="fas fa-tools text-2xl me-4 mt-1 text-white"></i>
+                <div>
+                  <h4 class="font-semibold text-lg text-white">90-Day Repair Guarantee</h4>
+                  <p class="text-white/80 text-sm mt-1">All our repair services come with a 90-day guarantee on parts and labor for your peace of mind.</p>
+                </div>
+              </li>
+              <li class="flex items-start bg-white/10 p-4 rounded-lg border border-white/20 backdrop-blur-sm">
+                <i class="fas fa-plus-circle text-2xl me-4 mt-1 text-white"></i>
+                <div>
+                  <h4 class="font-semibold text-lg text-white">Extended Protection</h4>
+                  <p class="text-white/80 text-sm mt-1">Add up to 5 years of extended warranty to cover accidental damage and wear-and-tear.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="flex justify-center">
+            <div class="bg-brand-dark/30 backdrop-blur-md p-10 rounded-2xl border border-white/20 text-center max-w-sm w-full shadow-2xl">
+              <i class="fas fa-award text-6xl mb-6 text-yellow-400 drop-shadow-lg"></i>
+              <h3 class="text-2xl font-bold mb-3">Certified Technicians</h3>
+              <p class="text-white/90 leading-relaxed">Our repair team is OEM certified to work on Samsung, LG, Whirlpool, Bosch, and more.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="book-repair" class="py-24 bg-brand-light dark:bg-[#1E293B]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-semibold text-brand-dark dark:text-brand-light mb-4">Schedule a Repair</h2>
+          <p class="text-brand-muted dark:text-gray-400 max-w-2xl mx-auto">Experiencing issues with your appliance? Book our certified technicians for a fast and reliable fix.</p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-dark rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-white/5">
+          <div class="grid md:grid-cols-5">
+            <div class="md:col-span-2 bg-brand-dark text-white p-10 flex flex-col justify-center border-r border-white/10">
+              <div class="mb-10">
+                <h3 class="text-2xl font-semibold mb-4">Get in Touch</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Fill out the form and our team will get back to you within 2 hours to confirm your appointment.</p>
+              </div>
+              
+              <div class="flex flex-col gap-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+                    <i class="fas fa-phone-alt"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Call Us 24/7</p>
+                    <p class="font-medium text-lg">+91 98765 43210</p>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-gray-400 uppercase tracking-wider mb-1">Service Hours</p>
+                    <p class="font-medium text-lg">Mon-Sat, 9AM-7PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="md:col-span-3 p-10 lg:p-12">
+              <form class="flex flex-col gap-6">
+                <div class="grid sm:grid-cols-2 gap-6">
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider font-medium text-gray-500 mb-2">Full Name</label>
+                    <input type="text" class="w-full bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent text-brand-dark dark:text-brand-light transition-all" placeholder="John Doe">
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider font-medium text-gray-500 mb-2">Phone Number</label>
+                    <input type="tel" class="w-full bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent text-brand-dark dark:text-brand-light transition-all" placeholder="+91 XXX XXX XXXX">
+                  </div>
+                </div>
+                
+                <div class="grid sm:grid-cols-2 gap-6">
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider font-medium text-gray-500 mb-2">Appliance Type</label>
+                    <select class="w-full bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent text-brand-dark dark:text-brand-light transition-all">
+                      <option>Refrigerator</option>
+                      <option>Washing Machine</option>
+                      <option>Air Conditioner</option>
+                      <option>Microwave Oven</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs uppercase tracking-wider font-medium text-gray-500 mb-2">Preferred Date</label>
+                    <input type="date" class="dark:[color-scheme:dark] w-full bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent text-brand-dark dark:text-brand-light transition-all">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs uppercase tracking-wider font-medium text-gray-500 mb-2">Issue Description</label>
+                  <textarea rows="4" class="w-full bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent text-brand-dark dark:text-brand-light transition-all resize-none" placeholder="Please describe the problem with your appliance..."></textarea>
+                </div>
+                
+                <button type="submit" class="bg-accent text-white font-semibold uppercase tracking-widest text-sm py-4 rounded-lg hover:bg-[#0369A1] transition-all transform hover:-translate-y-1 hover:shadow-lg mt-2">
+                  Submit Request
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-brand-dark text-brand-light pt-24 pb-12 mt-auto border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <div>
+          <h3 class="text-3xl font-semibold tracking-tight uppercase mb-6 text-brand-light">Appliance<span class="text-accent">Pro.</span></h3>
+          <p class="text-brand-muted mb-8 font-medium leading-relaxed text-base">
+            Your one-stop destination for purchasing top-brand home appliances and expert repair services.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-12 h-12 border border-white/20 text-brand-light hover:border-accent hover:text-accent flex items-center justify-center transition-all duration-300 rounded-lg hover:bg-white/5">
+              <i class="fab fa-facebook-f text-base"></i>
+            </a>
+            <a href="#" class="w-12 h-12 border border-white/20 text-brand-light hover:border-accent hover:text-accent flex items-center justify-center transition-all duration-300 rounded-lg hover:bg-white/5">
+              <i class="fab fa-instagram text-base"></i>
+            </a>
+            <a href="#" class="w-12 h-12 border border-white/20 text-brand-light hover:border-accent hover:text-accent flex items-center justify-center transition-all duration-300 rounded-lg hover:bg-white/5">
+              <i class="fab fa-x-twitter text-base"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm uppercase tracking-[0.2em] font-medium mb-8 text-brand-light">Quick Links</h4>
+          <ul class="flex flex-col gap-5">
+            <li><a href="#home" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Home</a></li>
+            <li><a href="#categories" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Categories</a></li>
+            <li><a href="#brands" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Brands</a></li>
+            <li><a href="#warranty" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Warranty</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm uppercase tracking-[0.2em] font-medium mb-8 text-brand-light">Top Categories</h4>
+          <ul class="flex flex-col gap-5">
+            <li><a href="#categories" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Refrigerators</a></li>
+            <li><a href="#categories" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Washing Machines</a></li>
+            <li><a href="#categories" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Air Conditioners</a></li>
+            <li><a href="#categories" class="text-base text-brand-muted hover:text-accent transition-colors duration-300 font-medium">Microwaves</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-sm uppercase tracking-[0.2em] font-medium mb-8 text-brand-light">Contact Us</h4>
+          <ul class="flex flex-col gap-6">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-accent mt-1 me-4 text-base"></i>
+              <span class="text-base text-brand-muted font-medium">123 Market Street, City Center</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone text-accent me-4 text-base"></i>
+              <a href="tel:+919876543210" class="text-base text-brand-muted hover:text-accent transition-colors font-medium">+91 98765 43210</a>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-accent me-4 text-base"></i>
+              <a href="mailto:info@appliancepro.com" class="text-base text-brand-muted hover:text-accent transition-colors font-medium">info@appliancepro.com</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-brand-muted text-sm tracking-wider uppercase mb-4 md:mb-0 font-medium">
+          © 2026 AppliancePro. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="text-brand-muted hover:text-accent text-sm tracking-wider uppercase font-medium transition-colors duration-300">Privacy Policy</a>
+          <a href="#" class="text-brand-muted hover:text-accent text-sm tracking-wider uppercase font-medium transition-colors duration-300">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    const html = document.documentElement;
+
+    function toggleTheme() {
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+    if (mobileThemeToggle) mobileThemeToggle.addEventListener('click', toggleTheme);
+    if (localStorage.getItem('theme') === 'dark') html.classList.add('dark');
+
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+      if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('flex');
+      } else {
+          mobileMenu.classList.remove('flex');
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
